@@ -48,11 +48,11 @@ else ()
     add_compile_options(-Og -g)
 endif ()
 
-include_directories(${includes} Usr Usr/modules/PID Usr/modules/DJI_MOTOR Usr/modules/Time_Base Usr/tasks/motor_task)
+include_directories(${includes})
 
 add_definitions(${defines})
 
-file(GLOB_RECURSE SOURCES ${sources} "Usr/*.*")
+file(GLOB_RECURSE SOURCES ${sources})
 
 set(LINKER_SCRIPT $${CMAKE_SOURCE_DIR}/${linkerScript})
 
