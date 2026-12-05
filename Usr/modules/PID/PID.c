@@ -10,9 +10,9 @@
  */
 
 #include <string.h>
-#include "rm_config.h"
+
 #include "pid.h"
-#include "time_base.h"
+
 
 /* ------------------------------ 全局时基:1ms ------------------------------ */
 /* 原 RTOS 版本通过 drv_dwt 模块获取时间,现改用 TIM4 维护的全局时基
@@ -25,7 +25,7 @@
  */
 static float pid_get_dt(uint32_t *last_tick)
 {
-    uint32_t now = time_base_tick;
+    uint32_t now =HAL_GetTick();
     uint32_t delta = now - *last_tick; // 无符号减法,自动处理 32 位计数器回绕
 
     if (delta == 0U)
@@ -184,7 +184,7 @@ pid_obj_t *pid_register(pid_config_t *config)
     object->Output_LPF_RC = config->Output_LPF_RC;
     object->Derivative_LPF_RC = config->Derivative_LPF_RC;
 
-    object->last_tick = time_base_tick; // 初始化时基记录点
+    object->last_tick = HAL_GetTick(); // 初始化时基记录点
 
     pid_obj[idx++] = object;
     return object;

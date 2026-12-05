@@ -15,7 +15,7 @@
 #define _PID_H
 
 #include <math.h>
-#include <stm32h7xx_hal.h>
+#include <stm32f4xx_hal.h>
 
 #define PID_NUM_MAX 30      // 最大PID实例数
 
