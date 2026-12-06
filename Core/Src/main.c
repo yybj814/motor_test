@@ -21,7 +21,7 @@
 #include "can.h"
 #include "gpio.h"
 #include "dji_motor.h"
-#include "pid.h"
+//#include "pid.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -56,13 +56,19 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static pid_obj_t *speed_pid;
-#define TARGET_RPM 1000.0f
+/* USER CODE BEGIN 0 */
+dji_motor_object_t *motor_3508;   
 
 static int16_t my_control(dji_motor_object_t *motor)
 {
-  return (int16_t)pid_calculate(speed_pid, (float)motor->measure.speed_rpm, TARGET_RPM);
+  uint32_t t = HAL_GetTick() % 2000;
+  if (t < 1000)
+    return 500 + (int16_t)(500 * t / 1000);
+  else
+    return 1000 - (int16_t)(500 * (t - 1000) / 1000);
 }
+/* USER CODE END 0 */
+
 
 /* USER CODE END 0 */
 
@@ -97,12 +103,7 @@ int main(void)
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
   MX_CAN1_Init();
-  pid_config_t pc = {
-    .Kp = 0.1f, .Ki = 0.0f, .Kd = 0.0f,
-    .MaxOut = 2000.0f, .DeadBand = 0.0f,
-    .Improve = PID_IMPROVE_NONE,
-};
-  speed_pid = pid_register(&pc);
+
 
   /* USER CODE BEGIN 2 */
   CAN_FilterTypeDef f = {0};
