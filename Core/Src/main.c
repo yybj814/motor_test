@@ -56,8 +56,8 @@ void SystemClock_Config(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-/* USER CODE BEGIN 0 */
-dji_motor_object_t *motor_3508;   
+
+dji_motor_object_t *motor_3508;
 
 static int16_t my_control(dji_motor_object_t *motor)
 {
@@ -67,7 +67,7 @@ static int16_t my_control(dji_motor_object_t *motor)
   else
     return 1000 - (int16_t)(500 * (t - 1000) / 1000);
 }
-/* USER CODE END 0 */
+
 
 
 /* USER CODE END 0 */
