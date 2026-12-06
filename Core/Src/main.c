@@ -61,11 +61,13 @@ dji_motor_object_t *motor_3508;
 
 static int16_t my_control(dji_motor_object_t *motor)
 {
-  uint32_t t = HAL_GetTick() % 2000;
-  if (t < 1000)
-    return 500 + (int16_t)(500 * t / 1000);
+  volatile uint32_t t = HAL_GetTick() % 2000;
+ if (t < 1000)
+   return 500 + (int16_t)(500 * t / 1000);
   else
     return 1000 - (int16_t)(500 * (t - 1000) / 1000);
+  //return 2000;
+
 }
 
 
